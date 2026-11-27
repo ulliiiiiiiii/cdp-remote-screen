@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Remote screen</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <button type="button" data-action="back" aria-label="Back">&#8249;</button>
+    <button type="button" data-action="forward" aria-label="Forward">&#8250;</button>
+    <button type="button" data-action="reload" aria-label="Reload">&#8635;</button>
+    <form id="address"><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+      spellcheck="false" aria-label="Address" placeholder="Address"></form>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Tabs"></nav>
+  <main class="screen" id="screen">
+    <img id="picture" alt="The remote browser">
+    <textarea id="keys" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      aria-label="Keyboard for the remote page"></textarea>
+    <p class="hint" id="hint">Connecting to the browser ...</p>
+  </main>
+  <footer class="bar">
+    <button type="button" id="keyboard">Keyboard</button>
+    <span id="message" role="status">Tap into the picture, then type.</span>
+  </footer>
+</body>
+</html>

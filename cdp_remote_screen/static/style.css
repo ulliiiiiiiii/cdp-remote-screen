@@ -1,0 +1,67 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --line: #2a303b;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+  --accent: #6cb6ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+footer.bar { border-top: 1px solid var(--line); border-bottom: 0; }
+
+button, input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+button { cursor: pointer; min-width: 38px; }
+header button { font-size: 1.25rem; line-height: 1; }
+#address { flex: 1; }
+#url { width: 100%; }
+
+.tabs { display: flex; gap: 4px; overflow-x: auto; padding: 6px 8px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.tab button { border: 0; border-radius: 0; max-width: 14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab.active { border-color: var(--accent); }
+.tab .close { color: var(--muted); min-width: 30px; }
+
+.screen { position: relative; flex: 1; padding: 0 8px; }
+#picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+  touch-action: pinch-zoom;  /* two fingers zoom the picture, one finger goes to the remote page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.screen.typing #picture { outline: 2px solid var(--accent); }
+#keys { position: absolute; left: 8px; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; }
+.hint { color: var(--muted); padding: 24px 8px; text-align: center; }
+
+#message { color: var(--muted); font-size: 0.9rem; }

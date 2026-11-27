@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdp-remote-screen"
+version = "0.1.0"
+description = "Use a Chromium-based browser on this machine from your phone: live picture over the Chrome DevTools Protocol, taps, swipes, typing."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "ulliiiiiiiii" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+cdp-remote-screen = "cdp_remote_screen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ulliiiiiiiii/cdp-remote-screen"
+
+[tool.setuptools]
+packages = ["cdp_remote_screen"]
+
+[tool.setuptools.package-data]
+cdp_remote_screen = ["static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
